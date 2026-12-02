@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- white "sticker" outline keeps the mark visible on dark tabs and pages -->
+  <g stroke="#FFFFFF" stroke-width="30" stroke-linejoin="round" fill="#FFFFFF">
+    <rect x="164" y="80" width="184" height="184" rx="34" transform="rotate(-9 256 176)"/>
+    <path d="M60 300 H452 L398 410 Q390 428 370 428 H142 Q122 428 114 410 Z"/>
+  </g>
+  <g transform="rotate(-9 256 176)">
+    <rect x="164" y="80" width="184" height="184" rx="34" fill="#2F6BFF"/>
+    <path d="M214 214 L298 130" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+  </g>
+  <path d="M60 300 H452 L398 410 Q390 428 370 428 H142 Q122 428 114 410 Z" fill="#2F6BFF"/>
+</svg>

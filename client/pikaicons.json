@@ -1,0 +1,116 @@
+{
+  "framework": "react-tsx",
+  "dir": "src/components/icons",
+  "importAlias": "@/components/icons",
+  "variant": "stroke",
+  "icons": {
+    "arrow-right": {
+      "name": "arrow-right",
+      "variant": "stroke"
+    },
+    "check-tick-circle": {
+      "name": "check-tick-circle",
+      "variant": "stroke"
+    },
+    "copy-default": {
+      "name": "copy-default",
+      "variant": "stroke"
+    },
+    "download-down": {
+      "name": "download-down",
+      "variant": "stroke"
+    },
+    "eye-off": {
+      "name": "eye-off",
+      "variant": "stroke"
+    },
+    "filter-funnel": {
+      "name": "filter-funnel",
+      "variant": "stroke"
+    },
+    "folder-default": {
+      "name": "folder-default",
+      "variant": "stroke"
+    },
+    "github": {
+      "name": "github",
+      "variant": "stroke"
+    },
+    "globe": {
+      "name": "globe",
+      "variant": "stroke"
+    },
+    "grid-dashboard-02": {
+      "name": "grid-dashboard-02",
+      "variant": "stroke"
+    },
+    "home-default": {
+      "name": "home-default",
+      "variant": "stroke"
+    },
+    "key-left": {
+      "name": "key-left",
+      "variant": "stroke"
+    },
+    "layer-three": {
+      "name": "layer-three",
+      "variant": "stroke"
+    },
+    "link-slant": {
+      "name": "link-slant",
+      "variant": "stroke"
+    },
+    "lock-close": {
+      "name": "lock-close",
+      "variant": "stroke"
+    },
+    "lock-open": {
+      "name": "lock-open",
+      "variant": "stroke"
+    },
+    "moon": {
+      "name": "moon",
+      "variant": "stroke"
+    },
+    "photo-image-default": {
+      "name": "photo-image-default",
+      "variant": "stroke"
+    },
+    "play-circle": {
+      "name": "play-circle",
+      "variant": "stroke"
+    },
+    "play-circle-solid": {
+      "name": "play-circle",
+      "variant": "solid"
+    },
+    "question-mark-circle": {
+      "name": "question-mark-circle",
+      "variant": "stroke"
+    },
+    "server": {
+      "name": "server",
+      "variant": "stroke"
+    },
+    "shield-check": {
+      "name": "shield-check",
+      "variant": "stroke"
+    },
+    "sparkle-ai-01": {
+      "name": "sparkle-ai-01",
+      "variant": "stroke"
+    },
+    "sun": {
+      "name": "sun",
+      "variant": "stroke"
+    },
+    "upload-up": {
+      "name": "upload-up",
+      "variant": "stroke"
+    },
+    "user-default": {
+      "name": "user-default",
+      "variant": "stroke"
+    }
+  }
+}
