@@ -38,29 +38,24 @@ Comments, version history, team members and old share-link URLs belong to the or
 ## Privacy
 
 - No accounts, database, analytics or cookies.
-- Your API key lives only in the browser tab's memory. Each request sends it to the proxy in `server/`, which forwards it to `api.excalidraw.com` and never stores or logs it.
+- Your API key lives only in the browser tab's memory. Each request sends it to the app's own `/api` route, which forwards it to `api.excalidraw.com` and never stores or logs it.
 - ZIPs are built and read entirely in your browser.
-- Don't want to trust a hosted proxy? Run both parts locally (below).
+- Don't want to trust a hosted copy? Run it locally (below).
 
 ## Project layout
 
 ```
-client/   Next.js landing page + the app (deploy to Vercel)
-server/   tiny stateless proxy to the Excalidraw+ API, no dependencies (deploy to Render)
+client/   Next.js app: landing page, the tool, and the /api proxy route (deploy to Vercel)
+media/    demo video and poster
 ```
 
-The proxy exists only because the Excalidraw+ API doesn't allow direct browser calls (CORS).
+The proxy route ([`client/src/app/api/[...path]/route.ts`](client/src/app/api/[...path]/route.ts)) exists only because the Excalidraw+ API doesn't allow direct browser calls (CORS). It only forwards `/api/scenes…` and `/api/collections…`, so it can't be used as an open proxy.
 
 ## Run locally
 
-Needs Node.js 18+ (20+ recommended).
+Needs Node.js 18.18+ (20+ recommended).
 
 ```bash
-# 1. proxy  → http://localhost:8787
-cd server
-npm start
-
-# 2. web app → http://localhost:3000
 cd client
 npm install
 npm run dev
@@ -80,33 +75,13 @@ In Excalidraw+ open **Workspace settings → API keys** and create a key in each
 - Dock in the landing-page demo: [designs.here](https://designs.here/designs/dock/), used with permission (along with its wallpaper and browser icon in `client/public/demo/`).
 - Icons: [Pikaicons](https://pikaicons.com) free set.
 
-## Deploy
+## Deploy on Vercel
 
-### Server on Render
-
-1. New → **Blueprint**, pick this repo (it reads [`render.yaml`](render.yaml)), or New → Web Service with root directory `server`, start command `node server.js`.
-2. Set `ALLOWED_ORIGINS` to your Vercel URL, e.g. `https://sketchferry.vercel.app` (comma-separate several).
-3. Note the service URL, e.g. `https://sketchferry-server.onrender.com`.
-
-Render's free tier sleeps when idle, so the first request after a pause can take ~30 s. The server retries upstream calls, and the app shows the error if it times out.
-
-### Client on Vercel
-
-1. Import the repo, set **Root Directory** to `client`.
-2. Add environment variable `NEXT_PUBLIC_API_URL` = your Render URL.
+1. On Vercel, **Add New → Project** and import this repo.
+2. Set **Root Directory** to `client`. Leave everything else as detected (Next.js). No environment variables are needed.
 3. Deploy.
 
-Heroku works too (`server/` has a `start` script and reads `PORT`), but has no free tier.
-
-## Server configuration
-
-| Variable          | Default                 | Meaning                                    |
-| ----------------- | ----------------------- | ------------------------------------------ |
-| `PORT`            | `8787`                  | Port to listen on                          |
-| `HOST`            | `0.0.0.0` if `PORT` set | Interface to bind                          |
-| `ALLOWED_ORIGINS` | `http://localhost:3000` | Web origins allowed to call the proxy      |
-
-The proxy only forwards `/api/scenes…` and `/api/collections…` paths, so it can't be used as an open proxy.
+**Size limit:** Vercel functions accept at most 4.5 MB per request or response. A scene with large pasted images can go over that and fail with a clear message. Run Sketchferry locally to move those scenes, since `npm run dev` has no such limit.
 
 ## Demo video
 

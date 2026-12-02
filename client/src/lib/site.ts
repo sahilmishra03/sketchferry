@@ -6,5 +6,6 @@ export const SITE = {
   github: "https://github.com/sahilmishra03/sketchferry",
 };
 
-// Where the proxy server runs. Set NEXT_PUBLIC_API_URL on Vercel to your Render URL.
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8787").replace(/\/$/, "");
+// The proxy is the app's own /api route (src/app/api/[...path]/route.ts), so
+// requests go to the same origin and no separate server is needed.
+export const API_URL = "";

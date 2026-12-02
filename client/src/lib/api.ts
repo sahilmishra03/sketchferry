@@ -8,7 +8,7 @@ export class ApiError extends Error {
   }
 }
 
-// Calls the Excalidraw+ API through the Sketchferry proxy. The key is only kept
+// Calls the Excalidraw+ API through the app's /api proxy route. The key is only kept
 // in memory for the length of the call; it's never saved anywhere.
 export async function api<T = unknown>(key: string, method: string, path: string, body?: unknown): Promise<T> {
   let res: Response;
@@ -20,7 +20,13 @@ export async function api<T = unknown>(key: string, method: string, path: string
       cache: "no-store",
     });
   } catch {
-    throw new ApiError(`Can't reach the Sketchferry server at ${API_URL}. Is it running?`, 0);
+    throw new ApiError("Can't reach the Sketchferry API. Check your internet connection and try again.", 0);
+  }
+  if (res.status === 413) {
+    throw new ApiError(
+      "This scene is too big for the hosted version (4.5 MB limit, usually from large pasted images). Run Sketchferry locally to move it.",
+      413,
+    );
   }
   const text = await res.text();
   let data: unknown;

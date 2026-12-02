@@ -20,7 +20,7 @@ const faqs = [
   ],
   [
     "Why is there a server at all?",
-    "Excalidraw's API doesn't accept calls straight from a browser (CORS), so a tiny open-source proxy passes requests through. You can run it yourself in one command.",
+    "Excalidraw's API doesn't accept calls straight from a browser (CORS), so a tiny open-source proxy built into the app passes requests through. You can run the whole thing on your own computer instead.",
   ],
   [
     "Is this an official Excalidraw tool?",
