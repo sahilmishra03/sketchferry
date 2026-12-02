@@ -110,8 +110,9 @@ export function NavDock() {
   const { dark, toggle } = useTheme();
   const path = usePathname();
   return (
-    <nav aria-label="Main" className="fade-up fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
-      <div className="glass flex items-center gap-0.5 rounded-full p-1.5">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
+      {/* fade-up lives on the glass itself: an animating ancestor would cut the backdrop blur off from the page */}
+      <div className="glass fade-up flex items-center gap-0.5 rounded-full p-1.5">
         <DockItem label="Home" href="/" active={path === "/"}>
           <HomeIcon />
         </DockItem>

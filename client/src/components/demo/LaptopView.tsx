@@ -142,9 +142,7 @@ function AppScreen({ s, h, scripted }: { s: DemoState; h: DemoHandlers; scripted
     imList: useRef<HTMLElement>(null),
     imSend: useRef<HTMLElement>(null),
   };
-  const [wheel, setWheel] = useState(0);
   const [, force] = useState(0);
-  const viewRef = useRef<HTMLDivElement>(null);
 
   // Where each "focus" scrolls the page to (measured from the rendered page)
   const target = (f: Focus) => {
@@ -156,28 +154,13 @@ function AppScreen({ s, h, scripted }: { s: DemoState; h: DemoHandlers; scripted
   };
   const base = target(s.focusPrev) + (target(s.focus) - target(s.focusPrev)) * ease(s.focusP);
   const max = Math.max(0, (page.current?.scrollHeight ?? 0) - VIEW_H);
-  const y = Math.min(max, Math.max(0, base + (scripted ? 0 : wheel)));
+  // The demo scrolls itself; mouse-wheel events are left alone so the page scrolls normally over the laptop.
+  const y = Math.min(max, Math.max(0, base));
 
   // re-measure after layout changes so scroll targets are right on the first frame
   useEffect(() => {
     force((n) => n + 1);
   }, [s.exStage, s.imStage, s.tab]);
-  useEffect(() => setWheel(0), [s.focus]);
-  // mouse-wheel scrolling inside the browser window (landing-page demo only)
-  useEffect(() => {
-    const el = viewRef.current;
-    if (!el || scripted) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      setWheel((w) => w + e.deltaY);
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [scripted]);
-  useEffect(() => {
-    if (wheel + base < 0) setWheel(-base);
-    else if (wheel + base > max) setWheel(max - base);
-  }, [wheel, base, max]);
 
   const chosen = SCENES.filter((x) => s.sel.includes(x.id));
   const visible = SCENES.filter((x) => matches(s.filter, x));
@@ -200,7 +183,7 @@ function AppScreen({ s, h, scripted }: { s: DemoState; h: DemoHandlers; scripted
   const listed = s.exStage === "list" || s.exStage === "exporting" || s.exStage === "done";
 
   return (
-    <div ref={viewRef} data-lenis-prevent className="relative h-full overflow-hidden bg-background text-foreground">
+    <div className="relative h-full overflow-hidden bg-background text-foreground">
       <div ref={page} className="mx-auto w-[800px] pt-7 pb-10" style={{ transform: `translateY(${-y}px)`, transition: scripted ? "none" : "transform 600ms cubic-bezier(.2,.7,.2,1)" }}>
         <div className="mb-8 flex items-center gap-2.5 text-[22px] font-semibold tracking-[-0.045em]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -663,7 +646,7 @@ export function LaptopView({
                     <div className={`flex h-[30px] flex-1 items-center gap-2.5 rounded-full px-3.5 text-[13px] ${dark ? "bg-[#1e1f22]" : "bg-[#eef1f5]"}`}>
                       {I.tune}
                       <span>
-                        <span className={dark ? "text-[#e3e3e3]" : "text-[#1f1f1f]"}>sketchferry.app</span>/app
+                        <span className={dark ? "text-[#e3e3e3]" : "text-[#1f1f1f]"}>sketchferry.sahilmishra.dev</span>/app
                       </span>
                       <span className="ml-auto">{I.star}</span>
                     </div>
@@ -709,7 +692,7 @@ export function LaptopView({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/demo/dock-chrome.png" alt="" className="size-9 shrink-0" />
                   <span className="min-w-0">
-                    <span className="block text-[13px] font-semibold">Chrome · sketchferry.app</span>
+                    <span className="block text-[13px] font-semibold">Chrome · sketchferry.sahilmishra.dev</span>
                     <span className="block text-[12.5px] opacity-80">{s.toast}</span>
                   </span>
                 </div>

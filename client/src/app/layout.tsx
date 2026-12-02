@@ -8,6 +8,8 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  alternates: { canonical: "/" },
   title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
   icons: {
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/site.webmanifest",
-  openGraph: { title: SITE.name, description: SITE.description },
+  openGraph: { title: SITE.name, description: SITE.description, url: SITE.url, siteName: SITE.name },
 };
 
 export const viewport: Viewport = {

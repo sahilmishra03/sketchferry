@@ -3,6 +3,7 @@ export const SITE = {
   tagline: "Back up and move your Excalidraw+ scenes",
   description:
     "Free, open-source tool to back up your Excalidraw+ scenes as a ZIP and move them to another Excalidraw+ account. No login, nothing stored.",
+  url: "https://sketchferry.sahilmishra.dev",
   github: "https://github.com/sahilmishra03/sketchferry",
 };
 

@@ -5,12 +5,12 @@ import { LaptopView } from "./LaptopView";
 import { DEMO_KEY, DemoState, DockApp, Focus, initialState, NEW_KEY, SCENES } from "./state";
 
 const HINTS: Record<string, string> = {
-  load: "Click “Load scenes” to connect a sample account",
-  download: "Pick scenes, then scroll down and download the ZIP",
-  "tab-import": "Now switch to Import",
-  drop: "Drag backup.zip from the desktop onto the drop zone, or click it",
-  import: "Click Import to send the scenes to the new account",
-  done: "That's the whole flow. Try the dock, or replay.",
+  load: "Connecting a sample account…",
+  download: "Scenes loaded. Downloading the ZIP…",
+  "tab-import": "Switching to Import…",
+  drop: "Dropping backup.zip onto the new account…",
+  import: "Importing the scenes…",
+  done: "That's the whole flow. Replaying in a moment.",
 };
 
 export function InteractiveDemo() {
@@ -120,16 +120,49 @@ export function InteractiveDemo() {
     bounce(app);
   };
 
+  const onTab = (tab: DemoState["tab"]) => {
+    set((p) => ({ tab, pulse: tab === "import" && p.imStage === "drop" ? "drop" : p.pulse === "tab-import" ? null : p.pulse }));
+    go("top");
+  };
+
   const reset = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setS(initialState());
   };
 
+  // Autoplay: each step sets `pulse` to the next action, so we just perform
+  // that action after a short pause. Clicking still works and the loop follows along.
+  const wrap = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const steps = useRef<Record<string, [number, () => void]>>({});
+  steps.current = {
+    load: [1200, onLoad],
+    download: [1600, onDownload],
+    "tab-import": [1400, () => onTab("import")],
+    drop: [1300, onDropZip],
+    import: [1100, onImport],
+    done: [5000, reset],
+  };
+  useEffect(() => {
+    if (!inView || !s.pulse) return;
+    const step = steps.current[s.pulse];
+    if (!step) return;
+    const id = window.setTimeout(() => steps.current[s.pulse!]?.[1](), step[0]);
+    return () => clearTimeout(id);
+  }, [inView, s.pulse]);
+
   const hint = s.pulse ? HINTS[s.pulse] : s.exStage === "exporting" ? "Exporting…" : s.imStage === "importing" ? "Importing…" : null;
 
   return (
-    <div className="w-full">
+    <div ref={wrap} className="w-full">
       <LaptopView
         s={s}
         h={{
@@ -145,10 +178,7 @@ export function InteractiveDemo() {
             set((p) => ({ sel: p.sel.includes(id) ? p.sel.filter((x) => x !== id) : [...p.sel, id] }));
           },
           onPng: () => set((p) => ({ png: !p.png })),
-          onTab: (tab) => {
-            set((p) => ({ tab, pulse: tab === "import" && p.imStage === "drop" ? "drop" : p.pulse === "tab-import" ? null : p.pulse }));
-            go("top");
-          },
+          onTab,
           onDockHover: (x) => set({ dockHoverX: x }),
           onCloseWindow: (w) => set(w === "app" ? { appOpen: false } : w === "files" ? { filesOpen: false } : { notesOpen: false }),
           onDropHover: (dropHover) => set({ dropHover }),
